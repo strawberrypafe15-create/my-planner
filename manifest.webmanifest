@@ -1,0 +1,11 @@
+{
+  "name": "My Planner ♡",
+  "short_name": "My Planner",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFEFA",
+  "theme_color": "#FFFEFA",
+  "description": "my little everyday planner"
+}
