@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFEFA">
+  <meta name="description" content="My Planner ♡ - my little everyday planner">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>My Planner ♡</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">my little everyday planner</p>
+        <h1>My Planner <span>♡</span></h1>
+      </div>
+      <div class="flower" aria-hidden="true">✾</div>
+    </header>
+
+    <nav class="tabs" aria-label="メインメニュー">
+      <button class="tab active" data-tab="calendar">Calendar</button>
+      <button class="tab" data-tab="todo">ToDo</button>
+    </nav>
+
+    <main>
+      <section id="calendar-panel" class="panel">
+        <div class="calendar-heading">
+          <button id="prev-period" class="icon-button" aria-label="前へ">‹</button>
+          <div class="period-title">
+            <h2 id="period-label"></h2>
+            <button id="today-button" class="today-link">今日</button>
+          </div>
+          <button id="next-period" class="icon-button" aria-label="次へ">›</button>
+        </div>
+        <div class="view-switch" role="group" aria-label="表示切替">
+          <button data-view="day">日</button>
+          <button data-view="week">週</button>
+          <button data-view="month" class="selected">月</button>
+        </div>
+        <div id="calendar-grid" class="calendar-grid"></div>
+        <div class="legend">
+          <span><i class="dot uni"></i>大学・授業</span>
+          <span><i class="dot music"></i>軽音</span>
+          <span><i class="dot act"></i>ACT</span>
+          <span><i class="dot wind"></i>吹奏</span>
+          <span><i class="dot work"></i>アルバイト</span>
+        </div>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">selected date</p>
+            <h3 id="selected-date-label"></h3>
+          </div>
+          <button id="add-event" class="primary-button">＋ 予定を追加</button>
+        </div>
+        <div id="day-events" class="event-list"></div>
+      </section>
+
+      <section id="todo-panel" class="panel hidden">
+        <div class="section-heading todo-title">
+          <div>
+            <p class="eyebrow">little steps, every day</p>
+            <h2>ToDo <span class="tiny-heart">♡</span></h2>
+            <p class="muted">締切が近いものから表示するよ。</p>
+          </div>
+          <button id="add-task" class="primary-button">＋ ToDoを追加</button>
+        </div>
+        <div class="todo-filters">
+          <button class="filter active" data-filter="open">未完了</button>
+          <button class="filter" data-filter="history">直近7日</button>
+          <button class="filter" data-filter="archive">完了すべて</button>
+        </div>
+        <div id="task-list" class="task-list"></div>
+      </section>
+    </main>
+
+    <section class="backup-panel" aria-labelledby="backup-heading">
+      <div>
+        <p class="eyebrow">your planner data</p>
+        <h2 id="backup-heading">データのお守り <span>✾</span></h2>
+        <p class="muted">予定やToDoをファイルに保存したり、別の端末に移したりできるよ。</p>
+      </div>
+      <div class="google-sync-panel">
+        <div class="google-sync-title"><strong>Googleカレンダー直接同期</strong><span class="sync-status" id="google-status">未接続</span></div>
+        <label class="google-client-label">Google OAuth クライアントID
+          <input id="google-client-id" type="text" inputmode="url" autocomplete="off" placeholder="xxxxx.apps.googleusercontent.com">
+        </label>
+        <p class="field-hint">Google Cloudでウェブアプリ用OAuthクライアントIDを作成し、このアプリの公開URLを「承認済みのJavaScript生成元」に登録してね。クライアントIDは秘密情報ではありません。</p>
+        <div class="backup-actions">
+          <button id="google-connect" class="secondary-button" type="button">Googleに接続</button>
+          <button id="google-sync" class="secondary-button" type="button" disabled>今すぐ同期</button>
+          <button id="google-disconnect" class="secondary-button" type="button">接続解除</button>
+        </div>
+        <p class="field-hint">同期は予定の追加・更新のみ。削除はGoogle側に反映しません。ToDo、参加者、通知、会議リンクは同期対象外です。同期前にJSONバックアップを保存してね。</p>
+      </div>
+      <div class="backup-actions">
+        <button id="import-classes" class="secondary-button" type="button">大学の授業予定を取り込む</button>
+        <button id="export-ics" class="secondary-button" type="button">Googleカレンダー用に書き出す（.ics）</button>
+        <button id="import-ics" class="secondary-button" type="button">Googleカレンダーから読み込む（.ics）</button>
+        <input id="ics-file" type="file" accept=".ics,text/calendar" hidden>
+        <button id="export-backup" class="secondary-button" type="button">バックアップを書き出す</button>
+        <button id="import-backup" class="secondary-button" type="button">バックアップを読み込む</button>
+        <input id="backup-file" type="file" accept="application/json,.json" hidden>
+      </div>
+      <p class="field-hint">Googleカレンダーとの受け渡しは .ics ファイルを使う手動方式だよ。読み込み前に重複を確認し、既存データは置き換えないよ。リアルタイムの自動同期ではありません。JSONバックアップの読み込みは現在のデータを置き換えるので注意してね。</p>
+    </section>
+
+    <footer>made with care <span>✾</span></footer>
+  </div>
+
+  <dialog id="event-dialog" class="editor">
+    <form id="event-form" method="dialog">
+      <div class="dialog-heading"><h2>予定を追加</h2><button type="button" class="close-button" data-close="event-dialog">×</button></div>
+      <label>予定の名前<input id="event-title" required maxlength="80" placeholder="例：軽音 練習"></label>
+      <div class="form-row">
+        <label>日付<input id="event-date" type="date" required></label>
+        <label>カテゴリ<select id="event-category">
+          <option value="uni">大学・授業</option><option value="music">軽音</option>
+          <option value="act">ACT</option><option value="wind">吹奏</option>
+          <option value="work">アルバイト</option><option value="volunteer">ボランティア</option>
+          <option value="other">その他</option>
+        </select></label>
+      </div>
+      <div class="form-row">
+        <label>開始<input id="event-start" type="time"></label>
+        <label>終了<input id="event-end" type="time"></label>
+      </div>
+      <div class="form-row">
+        <label>繰り返し<select id="event-repeat"><option value="none">なし</option><option value="weekly">毎週</option><option value="biweekly">隔週</option><option value="monthly">毎月</option></select></label>
+        <label>繰り返し終了日<input id="event-until" type="date"></label>
+      </div>
+      <p class="field-hint">終了日を空欄にすると、終了日を決めずに繰り返すよ。</p>
+      <label>場所<input id="event-location" maxlength="120" placeholder="例：大学の練習室"></label>
+      <label>メモ<textarea id="event-note" rows="2" placeholder="持ち物や連絡事項など"></textarea></label>
+      <button class="primary-button full" type="submit">保存する</button>
+    </form>
+  </dialog>
+
+  <dialog id="task-dialog" class="editor">
+    <form id="task-form" method="dialog">
+      <div class="dialog-heading"><h2>ToDoを追加</h2><button type="button" class="close-button" data-close="task-dialog">×</button></div>
+      <label>やること<input id="task-title" required maxlength="120" placeholder="例：保育課題を提出する"></label>
+      <label>締切<input id="task-due" type="date" required></label>
+      <div class="form-row">
+        <label>繰り返し<select id="task-repeat"><option value="none">なし</option><option value="weekly">毎週</option><option value="biweekly">隔週</option><option value="monthly">毎月</option></select></label>
+        <label>繰り返し終了日<input id="task-until" type="date"></label>
+      </div>
+      <p class="field-hint">繰り返しToDoは、日付ごとに別のタスクとして登録するよ。</p>
+      <label>メモ<textarea id="task-note" rows="2" placeholder="必要ならメモを入力"></textarea></label>
+      <button class="primary-button full" type="submit">追加する</button>
+    </form>
+  </dialog>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="app.js"></script>
+</body>
+</html>
